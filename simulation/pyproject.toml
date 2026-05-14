@@ -1,0 +1,18 @@
+[project]
+name = "forte"
+version = "0.1.0"
+description = "Add your description here"
+readme = "README.md"
+requires-python = ">=3.13"
+dependencies = [
+    "glfw>=2.10.0",
+    "mujoco>=3.8.0",
+    "numpy>=2.3.5",
+]
+
+[project.optional-dependencies]
+rl = [
+    "gymnasium>=1.2.2",
+    "imageio>=2.37.2",
+    "stable-baselines3>=2.7.0",
+]
