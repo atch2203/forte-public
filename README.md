@@ -1,6 +1,6 @@
-# FORTE
+# Forte
 
-An open-source, low-cost, 6-DOF cable-driven robot arm with a gripper.
+A low-cost, 6-DOF cable-driven robot arm with a gripper.
 
 **[Paper](https://arxiv.org/abs/2507.15693)** | **[Bill of Materials](https://docs.google.com/spreadsheets/d/1UgINEvGWDMy9Xh-1QF-_SorpOUm0m2X1XwdEwk8JHR0/edit?usp=sharing)** | **[CAD Model](https://cad.onshape.com/documents/34cbb8518355bae3fa516040/w/d2609f2f77171f4f9a09a84e/e/b31618753af733284a83dd02?renderMode=0&uiState=6a0642c24c385b37bb9a7abb)**
 
@@ -12,7 +12,7 @@ All the parts can be 3D printed. STL files for the robot arm are included in `ca
 
 ### Electronics
 
-The arm is controlled by a Raspberry Pi Pico 2 (RP2040). The wiring is as follows:
+The arm is controlled by a Raspberry Pi Pico 2. The wiring is as follows:
 
 | Channel | Step | Dir | Enable | Reset |
 |---------|------|-----|--------|-------|
@@ -28,16 +28,16 @@ The arm is controlled by a Raspberry Pi Pico 2 (RP2040). The wiring is as follow
 | Servo 1 | GP27 |
 | Servo 2 | GP28 |
 
-Steppers 1–4 use onboard DRV8825 drivers with enable and reset pins. Steppers 5–6 connect to external drivers (step/dir/enable only). Servos are driven via hardware PWM. For further details on the electronics, see the [paper](https://arxiv.org/abs/2507.15693).
+Steppers 1–4 use onboard drivers with enable and reset pins. Steppers 5 and 6 connect to external drivers. Servos are driven via hardware PWM. For further details on the electronics, see the [paper](https://arxiv.org/abs/2507.15693).
 
 
 ## Software
 
-### `firmware/` — Motor Control Firmware (RP2040)
+### `firmware/` - Microcontroller Code
 
 C firmware for the Pi Pico 2 that drives 6 stepper motors and 2 servos over USB serial.
 
-### `firmware/python/` — Python Client Library
+### `firmware/python/` - Python Client Library
 
 Python package for communicating with the firmware over serial.
 
@@ -54,7 +54,7 @@ pip install -e .
 from forte import Forte
 
 with Forte("/dev/ttyACM0") as f:
-    print(f.status())              # "FORTE"
+    print(f.status())
     f.steppers[0].set_speed(800)
     f.steppers[0].enable()
     f.steppers[0].position = 1600
